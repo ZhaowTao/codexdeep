@@ -1,5 +1,5 @@
 /**
- * Codex++ 供应商预设
+ * Codexdeep 供应商预设
  * 基于 cc-switch (MIT) 的 codexProviderPresets.ts，作者 Jason Young
  * https://github.com/farion1231/cc-switch
  *
@@ -54,7 +54,7 @@ export const PRESETS: ProviderPreset[] = [
     // DeepSeek 官方已原生支持 Responses API（官方 Codex 接入教程），直连无需本地协议代理。
     protocol: "responses",
     model: "deepseek-v4-flash",
-    // [1M] 后缀让 Codex++ 按官方声明的 1M 上下文窗口生成 catalog。
+    // [1M] 后缀让 Codexdeep 按官方声明的 1M 上下文窗口生成 catalog。
     modelList: ["deepseek-v4-flash[1M]", "deepseek-v4-pro[1M]"],
   },
   {

@@ -1,86 +1,44 @@
-# Contributing to CodexPlusPlus
+# Contributing to Codexdeep
 
-Thank you for your interest in contributing to CodexPlusPlus!
+Thanks for your interest in contributing to Codexdeep!
 
-## Development Setup
+Codexdeep is an AGPL-3.0 project forked from [Codex++](https://github.com/BigPizzaV3/CodexPlusPlus). Before contributing, please:
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/BigPizzaV3/CodexPlusPlus.git
-   cd CodexPlusPlus
-   ```
+1. Read the [README](README.md) and the license.
+2. Open an issue or discuss your change first for non-trivial work.
+3. Keep changes scoped and covered by tests.
 
-2. **Install Rust toolchain**
-   Ensure you have Rust 1.70+ installed:
-   ```bash
-   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-   rustc --version  # Should be 1.70+
-   ```
+## Getting started
 
-3. **Build the project**
-   ```bash
-   cargo build --release
-   ```
-
-4. **Run tests**
-   ```bash
-   cargo test
-   ```
-
-## Project Structure
-
-```
-CodexPlusPlus/
-├── crates/
-│   ├── codex-plus-data/    # Data handling and provider sync
-│   └── codex-plus-core/    # Core Codex++ logic
-└── README.md               # Project documentation
+```bash
+git clone https://github.com/ZhaowTao/codexdeep.git
+cd codexdeep
 ```
 
-## Making Changes
+Frontend (Tauri manager):
 
-1. **Create a feature branch**
-   ```bash
-   git checkout -b feat/your-feature-name
-   ```
+```bash
+cd apps/codex-plus-manager
+npm ci
+npm run check
+npm run vite:build
+```
 
-2. **Make your changes**
-   - Write idiomatic Rust code
-   - Add tests for new functionality
-   - Update documentation as needed
+Rust workspace:
 
-3. **Run the test suite**
-   ```bash
-   cargo test --all-features
-   cargo clippy  # Linting
-   ```
+```bash
+cargo fmt --all -- --check
+cargo test
+cargo build --release
+```
 
-4. **Commit your changes**
-   ```bash
-   git commit -m "feat: add your feature description"
-   ```
+## Pull request checklist
 
-## Code Style
-
-- Follow Rust standard formatting (`cargo fmt`)
-- Use `clippy` for linting recommendations
-- Write self-documenting code with clear variable/function names
-- Add doc comments (`///`) for public APIs
-
-## Pull Request Process
-
-1. Fork the repository
-2. Create your feature branch
-3. Make your changes with adequate tests
-4. Ensure all tests pass and clippy is clean
-5. Submit a pull request with a clear description
-
-## Reporting Issues
-
-- Use GitHub Issues for bug reports and feature requests
-- Include Rust version (`rustc --version`) and OS information
-- For bugs, provide minimal reproduction steps
+- Tests pass (`cargo test`, `npm run check`).
+- `node tools/i18n-verify.mjs` passes after i18n changes.
+- No stale references to upstream branding, sponsors, or ad sources.
+- AGPL notices and the original copyright line stay intact.
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the project's [GNU Affero General Public License v3.0](LICENSE), using the SPDX identifier `AGPL-3.0-only`.
+By contributing, you agree that your contributions are licensed under the same AGPL-3.0 license as the project.
